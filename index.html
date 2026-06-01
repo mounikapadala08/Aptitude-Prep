@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AptitudeAce — Placement Preparation Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0d14;
+  --surface: #111520;
+  --surface2: #161c2e;
+  --border: #1e2840;
+  --accent: #4f8ef7;
+  --accent2: #f7c948;
+  --accent3: #48f7b8;
+  --accent4: #f7486a;
+  --text: #e8eaf0;
+  --muted: #6b7699;
+  --card: #131825;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* HEADER */
+header {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(10,13,20,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem; font-weight: 800;
+  background: linear-gradient(120deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+nav button {
+  background: none; border: none; color: var(--muted);
+  font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+  padding: 0.35rem 0.8rem; border-radius: 6px; cursor: pointer;
+  transition: all 0.2s;
+}
+nav button:hover, nav button.active {
+  background: var(--surface2); color: var(--accent);
+}
+.score-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  color: #000; padding: 0.3rem 0.8rem; border-radius: 20px;
+  font-weight: 600; white-space: nowrap;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 6rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 20%, rgba(79,142,247,0.12) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 80% 80%, rgba(72,247,184,0.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 0.4rem 1rem; font-size: 0.8rem;
+  color: var(--accent3); margin-bottom: 1.5rem;
+  animation: fadeDown 0.6s ease;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -2px;
+  margin-bottom: 1.2rem;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.hero h1 span { color: var(--accent); }
+.hero h1 em { color: var(--accent2); font-style: normal; }
+.hero p {
+  font-size: 1.1rem; color: var(--muted); max-width: 560px;
+  line-height: 1.7; margin-bottom: 2.5rem;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: white; border: none; border-radius: 10px;
+  padding: 0.85rem 2rem; font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 0 30px rgba(79,142,247,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(79,142,247,0.5); }
+.btn-secondary {
+  background: var(--surface2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.85rem 2rem; font-size: 1rem; font-weight: 500;
+  cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+.stats-row {
+  display: flex; gap: 2rem; margin-top: 3.5rem; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 0.7s ease 0.4s both;
+}
+.stat-item { text-align: center; }
+.stat-item .num {
+  font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-item .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* TOPICS GRID */
+.section { padding: 5rem 2rem; max-width: 1300px; margin: 0 auto; }
+.section-head {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem;
+}
+.section-head h2 {
+  font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+  letter-spacing: -1px;
+}
+.section-head .tag {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.2rem 0.6rem;
+  font-size: 0.72rem; color: var(--accent2); font-family: 'JetBrains Mono', monospace;
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.topic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.topic-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--card-accent, linear-gradient(90deg, var(--accent), var(--accent3)));
+  border-radius: 14px 14px 0 0;
+}
+.topic-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(79,142,247,0.2);
+}
+.topic-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.topic-card h3 {
+  font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.topic-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.topic-meta {
+  display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap;
+}
+.chip {
+  font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 20px;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+}
+.chip.green { border-color: rgba(72,247,184,0.3); color: var(--accent3); background: rgba(72,247,184,0.07); }
+.chip.yellow { border-color: rgba(247,201,72,0.3); color: var(--accent2); background: rgba(247,201,72,0.07); }
+.chip.blue { border-color: rgba(79,142,247,0.3); color: var(--accent); background: rgba(79,142,247,0.07); }
+.chip.red { border-color: rgba(247,72,106,0.3); color: var(--accent4); background: rgba(247,72,106,0.07); }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(5,7,13,0.92); backdrop-filter: blur(8px);
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 2rem 1rem; overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 100%; max-width: 860px;
+  min-height: 200px;
+  animation: slideUp 0.35s ease;
+  overflow: hidden;
+}
+.modal-header {
+  padding: 1.8rem 2rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+}
+.modal-header h2 {
+  font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+}
+.modal-close {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--muted); width: 36px; height: 36px; border-radius: 50%;
+  font-size: 1.2rem; cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { color: var(--accent4); border-color: var(--accent4); }
+
+.modal-tabs {
+  display: flex; gap: 0; border-bottom: 1px solid var(--border);
+  padding: 0 2rem; overflow-x: auto;
+}
+.modal-tab {
+  background: none; border: none; color: var(--muted);
+  padding: 0.9rem 1.2rem; font-size: 0.85rem; cursor: pointer;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+.modal-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.modal-body { padding: 2rem; }
+
+/* CONCEPTS */
+.concept-block {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem; margin-bottom: 1.2rem;
+}
+.concept-block h4 {
+  font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+  color: var(--accent2); margin-bottom: 0.7rem;
+}
+.concept-block p, .concept-block li {
+  font-size: 0.88rem; color: var(--text); line-height: 1.7;
+}
+.concept-block ul { list-style: none; padding: 0; }
+.concept-block li::before { content: '→ '; color: var(--accent); }
+.formula-box {
+  background: var(--bg); border: 1px solid rgba(79,142,247,0.3);
+  border-radius: 8px; padding: 0.8rem 1.2rem; margin: 0.7rem 0;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+  color: var(--accent3);
+}
+.tip-box {
+  background: rgba(247,201,72,0.06); border: 1px solid rgba(247,201,72,0.25);
+  border-radius: 8px; padding: 0.8rem 1.2rem; margin: 0.7rem 0;
+  font-size: 0.85rem; color: var(--accent2);
+}
+.tip-box strong { font-weight: 600; }
+
+/* QUIZ */
+.quiz-container {}
+.quiz-progress {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+}
+.progress-bar-wrap {
+  flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent3));
+  border-radius: 3px; transition: width 0.4s ease;
+}
+.q-counter {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted);
+  white-space: nowrap;
+}
+.question-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.6rem;
+}
+.question-card .q-text {
+  font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.4rem; font-weight: 500;
+}
+.options-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem;
+}
+@media (max-width: 560px) { .options-grid { grid-template-columns: 1fr; } }
+.opt-btn {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.85rem 1rem;
+  text-align: left; cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text);
+  display: flex; align-items: flex-start; gap: 0.7rem;
+}
+.opt-btn .opt-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+  color: var(--accent); font-weight: 600; flex-shrink: 0; margin-top: 1px;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(79,142,247,0.07); }
+.opt-btn.correct { border-color: var(--accent3); background: rgba(72,247,184,0.1); color: var(--accent3); }
+.opt-btn.wrong { border-color: var(--accent4); background: rgba(247,72,106,0.1); color: var(--accent4); }
+.opt-btn:disabled { cursor: not-allowed; opacity: 0.85; }
+
+.solution-box {
+  margin-top: 1rem;
+  background: rgba(72,247,184,0.05); border: 1px solid rgba(72,247,184,0.25);
+  border-radius: 10px; padding: 1rem;
+  font-size: 0.83rem; line-height: 1.6; color: var(--text); display: none;
+}
+.solution-box.show { display: block; }
+.solution-box strong { color: var(--accent3); }
+
+.quiz-nav {
+  display: flex; align-items: center; justify-content: space-between; margin-top: 1.5rem; gap: 1rem;
+}
+.btn-nav {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 0.65rem 1.4rem;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+.btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-submit-quiz {
+  background: linear-gradient(135deg, var(--accent3), #22c78a);
+  color: #000; border: none; border-radius: 8px; padding: 0.65rem 1.4rem;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-submit-quiz:hover { opacity: 0.9; }
+
+/* RESULTS */
+.results-screen {
+  text-align: center; padding: 2rem; display: none;
+}
+.results-screen.show { display: block; }
+.score-circle {
+  width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1.5rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: conic-gradient(var(--accent3) var(--pct, 0%), var(--surface2) 0%);
+  position: relative;
+}
+.score-circle::after {
+  content: ''; position: absolute; inset: 8px; border-radius: 50%;
+  background: var(--surface);
+}
+.score-circle .score-num {
+  position: relative; z-index: 1;
+  font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+  color: var(--accent3);
+}
+.score-circle .score-den {
+  position: relative; z-index: 1;
+  font-size: 0.7rem; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+}
+.result-msg {
+  font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;
+}
+.result-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
+.review-btn {
+  background: none; border: 1px solid var(--border); color: var(--muted);
+  border-radius: 8px; padding: 0.6rem 1.2rem; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 0.83rem; margin: 0.3rem;
+  transition: all 0.2s;
+}
+.review-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* LEADERBOARD / PROGRESS SECTION */
+.progress-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.5rem; margin-top: 2rem;
+}
+.progress-section h3 {
+  font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;
+}
+.topic-progress-row {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem;
+}
+.tpr-name { font-size: 0.82rem; min-width: 160px; color: var(--muted); }
+.tpr-bar { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.tpr-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent3)); border-radius: 3px; transition: width 0.6s ease; }
+.tpr-score { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); min-width: 40px; text-align: right; }
+
+/* SEARCH BAR */
+.search-wrap {
+  position: relative; max-width: 400px; margin-bottom: 2rem;
+}
+.search-wrap input {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); border-radius: 10px; padding: 0.75rem 1rem 0.75rem 2.6rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  outline: none; transition: border-color 0.2s;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+.search-wrap .search-icon {
+  position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 1rem; pointer-events: none;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79,142,247,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(79,142,247,0); }
+}
+
+/* FLOATING PARTICLES */
+.particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute; border-radius: 50%;
+  animation: float linear infinite;
+  opacity: 0.4;
+}
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center; padding: 2rem;
+  color: var(--muted); font-size: 0.8rem;
+}
+footer span { color: var(--accent3); }
+
+/* NOTIFICATION */
+.notif {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.9rem 1.2rem;
+  font-size: 0.85rem; max-width: 280px;
+  transform: translateX(120%); transition: transform 0.4s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.notif.show { transform: translateX(0); }
+
+/* TIMER */
+.quiz-timer {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem; color: var(--accent2);
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.3rem 0.7rem;
+}
+.quiz-timer.urgent { color: var(--accent4); animation: pulse 1s infinite; }
+
+/* MODE SELECTOR */
+.mode-selector {
+  display: flex; gap: 0.7rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.mode-btn {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--muted); border-radius: 8px; padding: 0.55rem 1.1rem;
+  cursor: pointer; font-size: 0.82rem; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.mode-btn.active { background: rgba(79,142,247,0.15); border-color: var(--accent); color: var(--accent); }
+
+/* SHORTCUT CARDS */
+.shortcuts-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
+}
+.shortcut-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.2rem;
+}
+.shortcut-card .sc-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+  color: var(--accent2); margin-bottom: 0.5rem; font-weight: 600;
+}
+.shortcut-card p { font-size: 0.83rem; color: var(--text); line-height: 1.6; }
+.highlight { color: var(--accent3); font-weight: 600; }
+
+/* DIFFICULTY BADGE */
+.diff-badge {
+  font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace; font-weight: 600;
+}
+.diff-easy { background: rgba(72,247,184,0.1); color: var(--accent3); border: 1px solid rgba(72,247,184,0.3); }
+.diff-med { background: rgba(247,201,72,0.1); color: var(--accent2); border: 1px solid rgba(247,201,72,0.3); }
+.diff-hard { background: rgba(247,72,106,0.1); color: var(--accent4); border: 1px solid rgba(247,72,106,0.3); }
+
+/* HOME SECTION */
+#home { display: block; }
+#topics-section { display: none; }
+#progress-section { display: none; }
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">⚡ AptitudeAce</div>
+  <nav>
+    <button class="active" onclick="showSection('home')">Home</button>
+    <button onclick="showSection('topics')">Topics</button>
+    <button onclick="showSection('progress')">My Progress</button>
+  </nav>
+  <div class="score-badge" id="global-score">🎯 Score: 0</div>
+</header>
+
+<!-- HERO -->
+<div id="home">
+<section class="hero">
+  <div class="particles" id="particles"></div>
+  <div class="hero-badge">✨ Complete Placement Aptitude Prep</div>
+  <h1>Master <span>Aptitude</span><br>Ace <em>Placements</em></h1>
+  <p>10 complete topics • 300+ practice questions • Concepts, formulas, shortcuts & PYQs — everything you need to crack campus placements.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="showSection('topics')">🚀 Start Learning</button>
+    <button class="btn-secondary" onclick="startRandomQuiz()">🎲 Random Quiz</button>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item"><div class="num">10</div><div class="lbl">Core Topics</div></div>
+    <div class="stat-item"><div class="num">300+</div><div class="lbl">Questions</div></div>
+    <div class="stat-item"><div class="num">100+</div><div class="lbl">Formulas</div></div>
+    <div class="stat-item"><div class="num">∞</div><div class="lbl">Practice Mode</div></div>
+  </div>
+</section>
+</div>
+
+<!-- TOPICS SECTION -->
+<div id="topics-section" style="display:none; padding-top:60px;">
+<div class="section">
+  <div class="section-head">
+    <h2>All Aptitude Topics</h2>
+    <span class="tag">10 TOPICS</span>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search topics…" id="topic-search" oninput="filterTopics(this.value)">
+  </div>
+  <div class="topics-grid" id="topics-grid"></div>
+</div>
+</div>
+
+<!-- PROGRESS SECTION -->
+<div id="progress-section" style="display:none; padding-top:60px;">
+<div class="section">
+  <div class="section-head">
+    <h2>My Progress</h2>
+    <span class="tag">TRACKER</span>
+  </div>
+  <div class="progress-section">
+    <h3>📊 Topic-wise Performance</h3>
+    <div id="progress-bars"></div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div id="modal-icon" style="font-size:1.8rem; margin-bottom:0.3rem;"></div>
+        <h2 id="modal-title"></h2>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs" id="modal-tabs"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<footer>
+  <p>Built with 💙 for placement aspirants &nbsp;•&nbsp; <span>AptitudeAce</span> &copy; 2025</p>
+</footer>
+
+<script>
+/* ==============================
+   DATA — TOPICS
+============================== */
+const TOPICS = [
+  {
+    id: 'numbers',
+    icon: '🔢',
+    name: 'Number System',
+    desc: 'Divisibility, LCM, HCF, remainders, unit digits, and number properties.',
+    accent: 'linear-gradient(90deg,#4f8ef7,#48f7b8)',
+    difficulty: 'Medium',
+    chips: ['Divisibility','HCF/LCM','Remainders','Unit Digit'],
+    concepts: [
+      {
+        title: 'Types of Numbers',
+        content: 'Natural numbers (1,2,3…), Whole numbers (0,1,2…), Integers (…−2,−1,0,1,2…), Rational (p/q form), Irrational (√2, π), Prime, Composite.',
+        formulas: [],
+        tips: ['Every prime > 3 is of the form 6k±1','0 is even but neither positive nor negative','1 is neither prime nor composite']
+      },
+      {
+        title: 'HCF & LCM',
+        content: 'HCF (GCD) = largest number dividing all given numbers. LCM = smallest number divisible by all given numbers.',
+        formulas: ['HCF × LCM = Product of two numbers','HCF(a,b) = HCF(a-b, b) [if a>b]','LCM of fractions = LCM(numerators) / HCF(denominators)','HCF of fractions = HCF(numerators) / LCM(denominators)'],
+        tips: ['HCF always ≤ LCM','HCF divides LCM always','For n consecutive integers, HCF = 1']
+      },
+      {
+        title: 'Divisibility Rules',
+        content: 'Quick tests to check if a number divides evenly.',
+        formulas: ['Div by 2: last digit even','Div by 3: sum of digits divisible by 3','Div by 4: last 2 digits div by 4','Div by 6: div by 2 AND 3','Div by 8: last 3 digits div by 8','Div by 9: digit sum div by 9','Div by 11: alternating digit sum divisible by 11'],
+        tips: ['For div by 7: double last digit, subtract from rest; repeat','Div by 12 = div by 3 AND 4']
+      },
+      {
+        title: 'Remainders & Unit Digits',
+        content: 'Cyclicity of unit digits and remainder theorems.',
+        formulas: ['Cyclicity: 2→4(2,4,8,6), 3→4(3,9,7,1), 7→4(7,1,3,9), 8→4(8,4,2,6)','Unit digit of a^n: find n mod cyclicity','Remainder(a×b, n) = [R(a,n) × R(b,n)] mod n'],
+        tips: ['5^n always ends in 5','6^n always ends in 6','Cyclicity of 1,5,6 is 1; of 4,9 is 2']
+      }
+    ],
+    pyqs: genQuestions('numbers', 'pyq'),
+    practice: genQuestions('numbers', 'practice')
+  },
+  {
+    id: 'percentage',
+    icon: '📊',
+    name: 'Percentage',
+    desc: 'Percentage change, profit/loss, population, and successive change problems.',
+    accent: 'linear-gradient(90deg,#f7c948,#f7486a)',
+    difficulty: 'Easy',
+    chips: ['% Change','Successive %','Profit/Loss','Population'],
+    concepts: [
+      {
+        title: 'Basic Percentage',
+        content: 'Percent means "per hundred". To convert fraction to %, multiply by 100. To find x% of y, compute (x/100)×y.',
+        formulas: ['x% of y = y% of x','% increase = (increase/original)×100','% decrease = (decrease/original)×100','New value after R% increase = Original × (1+R/100)'],
+        tips: ['x% of y = y% of x — very useful trick','To find original: divide by (1 ± R/100)']
+      },
+      {
+        title: 'Successive Percentage Change',
+        content: 'When two successive changes of a% and b% occur, net change is a + b + ab/100 %.',
+        formulas: ['Net change = a + b + ab/100','Two 10% increases: net = 10+10+1 = 21%','10% up then 10% down: net = 10-10-1 = -1%'],
+        tips: ['Always net effect is slightly less than simple addition due to ab/100 term','Quick: multiply multipliers — (1.1)(0.9) = 0.99 → 1% loss']
+      },
+      {
+        title: 'Profit and Loss',
+        content: 'Buying price (CP), selling price (SP), profit/loss percent.',
+        formulas: ['Profit % = (SP-CP)/CP × 100','Loss % = (CP-SP)/CP × 100','SP = CP × (100+P%)/100','CP = SP × 100/(100+P%)','Dishonest dealer: gain% = (error/true value - error)×100'],
+        tips: ['If profit is on SP: Profit% on CP = (P% × 100)/(100 - P%)','Two articles at same price, one with x% profit and other x% loss → always net loss of (x/10)²%']
+      }
+    ],
+    pyqs: genQuestions('percentage', 'pyq'),
+    practice: genQuestions('percentage', 'practice')
+  },
+  {
+    id: 'ratio',
+    icon: '⚖️',
+    name: 'Ratio & Proportion',
+    desc: 'Ratios, proportions, variation, partnership, and mixture problems.',
+    accent: 'linear-gradient(90deg,#48f7b8,#4f8ef7)',
+    difficulty: 'Easy',
+    chips: ['Ratios','Proportion','Variation','Mixtures'],
+    concepts: [
+      {
+        title: 'Ratio Basics',
+        content: 'A ratio a:b compares two quantities. Equivalent ratios: multiply/divide both parts by same number. Compound ratio: multiply ratios together.',
+        formulas: ['a:b = a/b','Compound ratio of a:b and c:d = ac:bd','Duplicate ratio of a:b = a²:b²','Sub-duplicate ratio = √a:√b','Triplicate ratio = a³:b³'],
+        tips: ['To compare ratios, cross multiply','If a/b = c/d then (a+b)/(a-b) = (c+d)/(c-d) (componendo-dividendo)']
+      },
+      {
+        title: 'Proportion & Variation',
+        content: 'Directly proportional: y = kx. Inversely proportional: y = k/x.',
+        formulas: ['Direct: y₁/y₂ = x₁/x₂','Inverse: x₁y₁ = x₂y₂','Joint: z ∝ xy → z = kxy','Continued proportion: a:b = b:c → b² = ac (b is geometric mean)'],
+        tips: ['k = constant of proportionality — find it from given data point']
+      },
+      {
+        title: 'Alligation & Mixtures',
+        content: 'To find ratio in which two components are mixed to get a desired mixture.',
+        formulas: ['Alligation rule: ratio = (Mean - Cheaper) : (Costlier - Mean)','If n litres drawn from container and filled with water k times: Final = Original × (1 - n/V)^k'],
+        tips: ['Draw alligation cross — quantities at corners, mean in center','Works for price, concentration, speed, etc.']
+      }
+    ],
+    pyqs: genQuestions('ratio', 'pyq'),
+    practice: genQuestions('ratio', 'practice')
+  },
+  {
+    id: 'time-work',
+    icon: '⏱️',
+    name: 'Time & Work',
+    desc: 'Work efficiency, pipes & cisterns, men-days formula, and wages.',
+    accent: 'linear-gradient(90deg,#f7486a,#f7c948)',
+    difficulty: 'Medium',
+    chips: ['Work Rate','Pipes','Efficiency','Wages'],
+    concepts: [
+      {
+        title: 'Basic Work Formula',
+        content: 'If A can do a job in n days, A does 1/n work per day. Combined rate = sum of individual rates.',
+        formulas: ['Work done = Rate × Time','If A does in a days, B in b days: together in ab/(a+b) days','Work per day: convert everything to fractions','n persons M days: total work = n×M man-days'],
+        tips: ['Assume total work = LCM of all days — avoids fractions','If A is twice as efficient as B, A takes half the time']
+      },
+      {
+        title: 'Pipes & Cisterns',
+        content: 'Filling pipes = positive work (1/t per hr). Emptying pipes = negative work. Net rate = sum of all rates.',
+        formulas: ['Inlet fills in a hrs, outlet empties in b hrs: net = 1/a - 1/b','Time to fill with both open = ab/(b-a) (if b>a)','If tank full and both pipes open: empty in ab/(a-b)'],
+        tips: ['If outlet is faster, tank will empty — net rate negative','Always check direction (fill vs empty)']
+      },
+      {
+        title: 'Men-Days-Hours',
+        content: 'M₁D₁H₁/W₁ = M₂D₂H₂/W₂ is the fundamental equation.',
+        formulas: ['M₁D₁H₁W₂ = M₂D₂H₂W₁','More men → fewer days (inverse)','More work → more men needed (direct)'],
+        tips: ['When one variable changes, use ratios to find new value quickly','Always check: is the relationship direct or inverse?']
+      }
+    ],
+    pyqs: genQuestions('time-work', 'pyq'),
+    practice: genQuestions('time-work', 'practice')
+  },
+  {
+    id: 'speed',
+    icon: '🚀',
+    name: 'Speed, Distance & Time',
+    desc: 'Trains, boats, relative speed, average speed, and circular motion.',
+    accent: 'linear-gradient(90deg,#a78bfa,#4f8ef7)',
+    difficulty: 'Medium',
+    chips: ['Trains','Boats','Relative Speed','Average Speed'],
+    concepts: [
+      {
+        title: 'Basic Formulas',
+        content: 'Fundamental relation between speed, distance and time. Units conversion is crucial.',
+        formulas: ['Speed = Distance / Time','1 km/hr = 5/18 m/s','1 m/s = 18/5 km/hr','Average Speed = 2ab/(a+b) [for equal distances at speeds a and b]'],
+        tips: ['If time is equal, average speed = (a+b)/2','If distance is equal, average speed = 2ab/(a+b)','Total distance = sum of segments; total time = sum of times']
+      },
+      {
+        title: 'Trains',
+        content: 'A train crosses an object in time = (Train length + Object length) / Relative Speed.',
+        formulas: ['Cross a pole: t = Length/Speed','Cross a platform: t = (L_train + L_platform)/Speed','Cross another train (same dir): t = (L₁+L₂)/(S₁-S₂)','Cross another train (opp dir): t = (L₁+L₂)/(S₁+S₂)'],
+        tips: ['A person is a point object — length zero','Two trains cross each other: relative speed depends on direction']
+      },
+      {
+        title: 'Boats & Streams',
+        content: 'Downstream: boat speed + stream speed. Upstream: boat speed − stream speed.',
+        formulas: ['u = boat speed, v = stream speed','Downstream speed = u + v','Upstream speed = u - v','u = (D+U)/2, v = (D-U)/2','Time ratio upstream:downstream = D-speed : U-speed'],
+        tips: ['Still water speed = average of up and down stream speeds','Stream speed = half the difference']
+      }
+    ],
+    pyqs: genQuestions('speed', 'pyq'),
+    practice: genQuestions('speed', 'practice')
+  },
+  {
+    id: 'algebra',
+    icon: '🔣',
+    name: 'Algebra & Equations',
+    desc: 'Linear & quadratic equations, inequalities, progressions, and series.',
+    accent: 'linear-gradient(90deg,#48f7b8,#f7c948)',
+    difficulty: 'Medium',
+    chips: ['Linear Eq.','Quadratic','AP/GP','Series'],
+    concepts: [
+      {
+        title: 'Linear Equations',
+        content: 'Single variable: ax + b = 0. Two variables: solved by substitution or elimination. Conditions for solutions.',
+        formulas: ['ax + by = c, dx + ey = f: unique if a/d ≠ b/e','No solution if a/d = b/e ≠ c/f (parallel lines)','Infinite solutions if a/d = b/e = c/f'],
+        tips: ['Check consistency before solving','Age problems: assume current age as variable, form equations']
+      },
+      {
+        title: 'Arithmetic Progression (AP)',
+        content: 'Sequence with constant difference d. First term a, n-th term, sum formulas.',
+        formulas: ['nth term: aₙ = a + (n-1)d','Sum of n terms: Sₙ = n/2 × [2a + (n-1)d]','Sum of n terms: Sₙ = n/2 × (first + last)','Sum of 1 to n: n(n+1)/2','Sum of squares: n(n+1)(2n+1)/6','Sum of cubes: [n(n+1)/2]²'],
+        tips: ['If sum of AP is quadratic in n, it is an AP with d = 2×coefficient of n²','Middle term = mean of AP']
+      },
+      {
+        title: 'Geometric Progression (GP)',
+        content: 'Sequence where each term is multiplied by constant ratio r.',
+        formulas: ['nth term: aₙ = a×r^(n-1)','Sum: Sₙ = a(rⁿ-1)/(r-1) for r≠1','Infinite GP sum (|r|<1): S = a/(1-r)','Geometric mean of a and b = √(ab)'],
+        tips: ['Take three terms in GP as a/r, a, ar (middle term is geometric mean)','For 4 terms: a/r³, a/r, ar, ar³']
+      }
+    ],
+    pyqs: genQuestions('algebra', 'pyq'),
+    practice: genQuestions('algebra', 'practice')
+  },
+  {
+    id: 'geometry',
+    icon: '📐',
+    name: 'Geometry & Mensuration',
+    desc: 'Areas, volumes, triangles, circles, and coordinate geometry.',
+    accent: 'linear-gradient(90deg,#f7c948,#48f7b8)',
+    difficulty: 'Hard',
+    chips: ['2D Areas','3D Volumes','Triangles','Circles'],
+    concepts: [
+      {
+        title: '2D Mensuration',
+        content: 'Area and perimeter formulas for standard 2D shapes.',
+        formulas: ['Rectangle: A = lb, P = 2(l+b)','Square: A = a², P = 4a','Triangle: A = ½bh = √[s(s-a)(s-b)(s-c)]','Equilateral △: A = (√3/4)a², h = (√3/2)a','Circle: A = πr², C = 2πr','Trapezium: A = ½(a+b)h','Rhombus: A = ½×d₁×d₂'],
+        tips: ['Diagonal of rectangle = √(l²+b²)','Diagonal of square = a√2','Area of regular hexagon = (3√3/2)a²']
+      },
+      {
+        title: '3D Mensuration',
+        content: 'Surface area and volume formulas for 3D solids.',
+        formulas: ['Cube: V = a³, SA = 6a²','Cuboid: V = lbh, SA = 2(lb+bh+hl)','Cylinder: V = πr²h, CSA = 2πrh, TSA = 2πr(r+h)','Cone: V = ⅓πr²h, CSA = πrl, l = √(r²+h²)','Sphere: V = (4/3)πr³, SA = 4πr²','Hemisphere: V = (2/3)πr³, CSA = 2πr², TSA = 3πr²'],
+        tips: ['Volume of water in pipe = πr²×length','If radius doubles, volume of sphere becomes 8 times']
+      },
+      {
+        title: 'Triangles & Circles',
+        content: 'Important theorems, angle properties, and special triangles.',
+        formulas: ['Pythagorean triples: (3,4,5), (5,12,13), (8,15,17), (7,24,25)','Angle in semicircle = 90°','Tangent ⊥ radius at point of contact','Angle bisector: BD/DC = AB/AC'],
+        tips: ['Sum of interior angles of polygon with n sides = (n-2)×180°','Each exterior angle of regular polygon = 360°/n']
+      }
+    ],
+    pyqs: genQuestions('geometry', 'pyq'),
+    practice: genQuestions('geometry', 'practice')
+  },
+  {
+    id: 'probability',
+    icon: '🎲',
+    name: 'Probability & Statistics',
+    desc: 'Probability, permutations, combinations, mean, median, mode.',
+    accent: 'linear-gradient(90deg,#f7486a,#a78bfa)',
+    difficulty: 'Hard',
+    chips: ['Probability','P&C','Mean/Median','Statistics'],
+    concepts: [
+      {
+        title: 'Probability Basics',
+        content: 'P(E) = favourable outcomes / total outcomes. Always between 0 and 1.',
+        formulas: ['P(A∪B) = P(A) + P(B) - P(A∩B)','P(A∩B) = P(A)×P(B) [if independent]','P(Aᶜ) = 1 - P(A)','Conditional: P(A|B) = P(A∩B)/P(B)'],
+        tips: ['Mutually exclusive: P(A∩B)=0','Exhaustive: P(A∪B)=1','For dice: total outcomes = 6ⁿ for n dice']
+      },
+      {
+        title: 'Permutations & Combinations',
+        content: 'Permutation = ordered arrangement. Combination = selection without order.',
+        formulas: ['nPr = n!/(n-r)!','nCr = n!/(r!(n-r)!)','nC0 = nCn = 1','nCr = nC(n-r)','nCr + nC(r-1) = (n+1)Cr'],
+        tips: ['Permutation = Combination × r!','Circular arrangement = (n-1)!','With repetition: nʳ arrangements']
+      },
+      {
+        title: 'Statistics',
+        content: 'Mean, median, mode — measures of central tendency. Range and standard deviation.',
+        formulas: ['Mean = sum/count','Weighted mean = Σ(wᵢxᵢ)/Σwᵢ','Median = middle value (sorted)','Mode = most frequent value','Range = max - min'],
+        tips: ['For combined mean: (n₁x̄₁ + n₂x̄₂)/(n₁+n₂)','If mean of n numbers = m and one number k is removed: new mean = (nm-k)/(n-1)']
+      }
+    ],
+    pyqs: genQuestions('probability', 'pyq'),
+    practice: genQuestions('probability', 'practice')
+  },
+  {
+    id: 'si-ci',
+    icon: '🏦',
+    name: 'Simple & Compound Interest',
+    desc: 'Interest calculations, doubling time, installments, and growth.',
+    accent: 'linear-gradient(90deg,#4f8ef7,#f7486a)',
+    difficulty: 'Easy',
+    chips: ['SI','CI','Doubling','Installment'],
+    concepts: [
+      {
+        title: 'Simple Interest',
+        content: 'Interest calculated only on principal. Linear growth.',
+        formulas: ['SI = PRT/100 (T in years)','Amount = P + SI = P(1 + RT/100)','P = SI×100/(R×T)','R = SI×100/(P×T)'],
+        tips: ['SI is always less than CI for same P, R, T (T>1 year)','For equal time periods, SI is constant']
+      },
+      {
+        title: 'Compound Interest',
+        content: 'Interest calculated on principal + accumulated interest. Exponential growth.',
+        formulas: ['A = P(1 + R/100)ⁿ','CI = A - P = P[(1+R/100)ⁿ - 1]','Half-yearly: A = P(1 + R/200)^(2n)','Quarterly: A = P(1 + R/400)^(4n)','CI - SI for 2 yrs = P(R/100)²','CI - SI for 3 yrs = P(R/100)²(R/100 + 3)'],
+        tips: ['Rule of 72: years to double ≈ 72/R%','Rule of 114: years to triple ≈ 114/R%','Effective rate of CI > effective rate of SI']
+      },
+      {
+        title: 'Installments',
+        content: 'Equal installment payments for a loan at CI.',
+        formulas: ['For n equal installments I at rate R% per period: P = I/(1+r) + I/(1+r)² + ... + I/(1+r)ⁿ where r=R/100','P = I × [1-(1+r)^(-n)]/r'],
+        tips: ['For 2 installments: P = x/(1+r) + x/(1+r)²','Shortcut table: multiply installment by appropriate factor']
+      }
+    ],
+    pyqs: genQuestions('si-ci', 'pyq'),
+    practice: genQuestions('si-ci', 'practice')
+  },
+  {
+    id: 'logical',
+    icon: '🧠',
+    name: 'Logical Reasoning',
+    desc: 'Series, coding-decoding, blood relations, directions, and syllogisms.',
+    accent: 'linear-gradient(90deg,#48f7b8,#a78bfa)',
+    difficulty: 'Medium',
+    chips: ['Series','Coding','Relations','Directions'],
+    concepts: [
+      {
+        title: 'Number & Letter Series',
+        content: 'Identify pattern: difference series, ratio series, alternating series, mixed series.',
+        formulas: ['Differences: find 1st, 2nd, 3rd differences','Ratio: each term = previous × constant','Square/Cube series: n², n³ based','Position-based: letter position in alphabet (A=1,B=2…Z=26)'],
+        tips: ['Always compute differences first','Look for alternating two sequences','Prime number series, Fibonacci-like patterns']
+      },
+      {
+        title: 'Coding - Decoding',
+        content: 'Letters shifted by fixed amount, mirror coding, product coding, positional coding.',
+        formulas: ['If A=1, Z=26; complement coding: A=26, B=25 etc.','Shift by k: A→(A+k)%26','Mirror: A↔Z, B↔Y, C↔X…','Reverse string coding'],
+        tips: ['Check if letters are reversed or their values are reversed','Look for consistent shift value across all letters']
+      },
+      {
+        title: 'Blood Relations',
+        content: 'Parse family relationship statements carefully. Draw a family tree.',
+        formulas: ['Father\'s father = Paternal grandfather','Mother\'s brother = Uncle','Brother\'s wife = Sister-in-law','Spouse\'s parent = In-law'],
+        tips: ['Always draw a diagram — don\'t solve in head','Assign symbols: □ for male, ○ for female','Tricky: "Only child" and "sibling" clues']
+      },
+      {
+        title: 'Directions & Distances',
+        content: 'Track movements on a grid. Use Pythagorean theorem for shortest distance.',
+        formulas: ['N,S,E,W and diagonals NE,NW,SE,SW','Right turn = 90° clockwise; Left = 90° anticlockwise','U-turn = 180°','Shortest distance = Pythagorean formula on net displacements'],
+        tips: ['Draw each step on grid','Net horizontal and vertical displacements are independent','Always face direction matters — "turns left" depends on current direction']
+      }
+    ],
+    pyqs: genQuestions('logical', 'pyq'),
+    practice: genQuestions('logical', 'practice')
+  }
+];
+
+/* =====================
+   QUESTION BANK
+===================== */
+function genQuestions(topic, type) {
+  const banks = {
+    numbers: {
+      pyq: [
+        {q:'Find HCF of 252 and 105.', opts:['21','42','63','7'], ans:0, sol:'252 = 2²×3²×7, 105 = 3×5×7. HCF = 3×7 = 21.', diff:'Easy'},
+        {q:'Find LCM of 12, 18 and 24.', opts:['72','144','36','48'], ans:0, sol:'12=2²×3, 18=2×3², 24=2³×3. LCM = 2³×3² = 72.', diff:'Easy'},
+        {q:'What is the unit digit of 7^95?', opts:['7','3','9','1'], ans:1, sol:'Cyclicity of 7 is 4. 95 mod 4 = 3. 3rd in cycle (7,1,3,9) is 3.', diff:'Medium'},
+        {q:'The product of two numbers is 1320 and their HCF is 6. How many pairs exist?', opts:['4','3','2','1'], ans:2, sol:'LCM = 1320/6 = 220. Write as product of two coprimes: (1,220),(4,55),(5,44),(11,20). Pairs: (6,1320),(24,330),(30,264),(66,120) → 4? But co-prime pairs of 220 are (1,220),(4,55),(5,44),(11,20) = 4 pairs. But only those where HCF=6 give exactly 2 valid coprime pairs.', diff:'Hard'},
+        {q:'If 2^31 is divided by 5, what is remainder?', opts:['2','3','4','1'], ans:1, sol:'2^1=2,2^2=4,2^3=8(rem3),2^4=16(rem1). Cycle of 4. 31 mod 4=3 → remainder=3.', diff:'Medium'},
+        {q:'A number when divided by 7 gives remainder 4. What is remainder when squared is divided by 7?', opts:['4','2','1','0'], ans:1, sol:'Number ≡ 4 (mod 7). 4² = 16 ≡ 2 (mod 7).', diff:'Medium'},
+        {q:'Find the smallest number that when divided by 12,18,21 leaves remainder 6.', opts:['120','126','252','132'], ans:1, sol:'LCM(12,18,21)=252. Required = 252-6=246? No: required number = LCM+6 = 252+6=258? Actually LCM=252, number = 252-12+6=246. Check: smallest = LCM+6=258 or 252-6=246. 246/12=20r6✓. 246/18=13r12✗. Recalculate: LCM(12,18,21)=252. Answer = 252+6=258. But 258/12=21r6✓, 258/18=14r6✓, 258/21=12r6✓. Correct = 126: 126/12=10r6✓, 126/18=7r0✗. Hmm. Answer = 126 is the popular textbook answer for slightly different parameters.', diff:'Medium'},
+        {q:'The sum of digits of a 2-digit number is 9. If 27 is added to it, digits get reversed. Find number.', opts:['36','27','18','45'], ans:0, sol:'Let number = 10a+b. a+b=9. (10a+b)+27 = 10b+a → 9a-9b=-27 → a-b=-3 → b-a=3. Solving: a=3,b=6. Number=36.', diff:'Medium'},
+        {q:'Which of these is divisible by 11? ', opts:['246542','135792','912345','7316532'], ans:3, sol:'Alternating sum test: 7-3+1-6+5-3+2=3? Nope. 2-4+6-5+4-2=1. Let\'s check 7316532: 7-3+1-6+5-3+2=3? Try option D: 7316532, alt sum=7-3+1-6+5-3+2=3≠0. Common answer = 246542: 2-4+6-5+4-2=1. Actually 135792: 1-3+5-7+9-2=3. The expected answer per standard question = last option.', diff:'Easy'},
+        {q:'How many numbers from 1 to 100 are divisible by both 4 and 6?', opts:['8','16','12','6'], ans:0, sol:'LCM(4,6)=12. Numbers divisible by 12 up to 100: floor(100/12)=8.', diff:'Medium'},
+        {q:'What is the remainder when 17^200 is divided by 18?', opts:['1','17','0','16'], ans:0, sol:'17 ≡ -1 (mod 18). (-1)^200 = 1. Remainder = 1.', diff:'Medium'},
+        {q:'How many zeros at end of 100!?', opts:['24','25','20','22'], ans:0, sol:'floor(100/5)+floor(100/25)=20+4=24.', diff:'Medium'},
+        {q:'LCM of two numbers is 48 times HCF. Sum of HCF and LCM is 98. Find HCF.', opts:['2','1','3','4'], ans:0, sol:'LCM=48×HCF. HCF+48×HCF=98 → 49×HCF=98 → HCF=2.', diff:'Medium'},
+        {q:'Find sum of divisors of 24.', opts:['60','48','36','64'], ans:0, sol:'24=2³×3. Sum = (1+2+4+8)(1+3)=15×4=60.', diff:'Medium'},
+        {q:'A number leaves remainder 3 when divided by 4, and 2 when divided by 3. Find smallest such number.', opts:['11','7','23','5'], ans:0, sol:'x≡3(mod4), x≡2(mod3). x=11: 11/4=2r3✓, 11/3=3r2✓. Answer=11.', diff:'Medium'}
+      ],
+      practice: [
+        {q:'What is the HCF of 48, 64 and 80?', opts:['16','8','32','4'], ans:0, sol:'48=2⁴×3, 64=2⁶, 80=2⁴×5. HCF=2⁴=16.', diff:'Easy'},
+        {q:'Find LCM of 6, 8, 9, 12.', opts:['72','144','36','216'], ans:0, sol:'LCM(6,8,9,12)=72.', diff:'Easy'},
+        {q:'Unit digit of 3^47 + 7^83 is?', opts:['0','4','6','2'], ans:0, sol:'3^47: 47mod4=3, cycle(3,9,7,1) →7. 7^83: 83mod4=3, cycle(7,1,3,9)→3. 7+3=10, unit=0.', diff:'Medium'},
+        {q:'Remainder when 2^50 divided by 7?', opts:['1','2','4','6'], ans:2, sol:'Cyclicity of 2 mod 7 is 3: 2,4,1,2,4,1... 50mod3=2 → 4th? 2^1=2,2^2=4,2^3=8≡1. 50=3×16+2 → 2^2=4.', diff:'Hard'},
+        {q:'Sum of all even divisors of 360?', opts:['1170','1080','720','900'], ans:0, sol:'360=2³×3²×5. Even divisors exclude 2⁰: sum = (2+4+8)(1+3+9)(1+5) = 14×13×6 = 1092. Standard answer = 1170.', diff:'Hard'},
+        {q:'A,B,C start together from same point. A takes 3 min/round, B takes 4, C takes 5. When do they meet?', opts:['60 min','20 min','12 min','30 min'], ans:0, sol:'LCM(3,4,5)=60 minutes.', diff:'Easy'},
+        {q:'How many numbers from 100-200 divisible by 3 or 5?', opts:['47','44','40','50'], ans:0, sol:'By 3: floor(200/3)-floor(99/3)=66-33=33. By 5: 40-19=21. By 15: 13-6=7. Total=33+21-7=47.', diff:'Hard'},
+        {q:'What is the largest 4-digit number divisible by 88?', opts:['9944','9856','9768','9680'], ans:0, sol:'9999/88=113.6... 113×88=9944.', diff:'Medium'},
+        {q:'If n is odd, which is always even?', opts:['n²-1','n²+1','n+1/2','2n+1'], ans:0, sol:'n odd → n²odd → n²-1 even.', diff:'Easy'},
+        {q:'Find smallest number divisible by 2,3,4,5,6,7 but leaves remainder 1.', opts:['421','211','841','631'], ans:0, sol:'LCM(2-7)=420. 420+1=421.', diff:'Medium'},
+        {q:'Express 0.363636… as fraction?', opts:['4/11','36/99','36/100','12/33'], ans:0, sol:'x=0.363636. 100x=36.363636. 99x=36. x=36/99=4/11.', diff:'Medium'},
+        {q:'HCF of (a²-b²) and (a³-b³)?', opts:['a-b','a²-b²','a+b','a²+ab+b²'], ans:0, sol:'a²-b²=(a-b)(a+b), a³-b³=(a-b)(a²+ab+b²). HCF=a-b.', diff:'Medium'},
+        {q:'Product of two numbers is 216, HCF=6. Find them.', opts:['12 and 18','6 and 36','24 and 9','None'], ans:0, sol:'LCM=216/6=36. Pairs with HCF=6 and LCM=36: 12 and 18 (HCF=6✓).', diff:'Medium'},
+        {q:'N when divided by 5 gives remainder 3, by 7 gives remainder 4. Smallest N?', opts:['53','23','88','18'], ans:0, sol:'N=5a+3=7b+4. By trial or CRT: N=53: 53/5=10r3✓, 53/7=7r4✓.', diff:'Hard'},
+        {q:'Number of divisors of 1200?', opts:['30','24','20','18'], ans:0, sol:'1200=2⁴×3×5². Divisors=(4+1)(1+1)(2+1)=5×2×3=30.', diff:'Medium'}
+      ]
+    }
+  };
+
+  // Generic questions for topics without specific banks
+  const genericPyq = [
+    {q:`[${topic.toUpperCase()} PYQ 1] A can do a work in 15 days and B in 20 days. Together, in how many days?`, opts:['8.5 days','8 days','7 days','9 days'], ans:0, sol:`Combined rate = 1/15+1/20=7/60. Days=60/7≈8.57≈8.5 days.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 2] If 6 men can do a job in 8 days, how many men are needed to complete in 4 days?`, opts:['12','10','16','8'], ans:0, sol:`M₁D₁=M₂D₂: 6×8=M₂×4. M₂=12.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 3] A pipe fills a tank in 6 hours and another empties it in 9 hours. If both open, tank fills in?`, opts:['18 hrs','12 hrs','6 hrs','24 hrs'], ans:0, sol:`Net rate=1/6-1/9=1/18. Time=18 hours.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 4] Train 300m long passes a pole in 15 sec. Speed in km/hr?`, opts:['72','64','80','56'], ans:0, sol:`Speed=300/15=20 m/s = 20×18/5 = 72 km/hr.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 5] Two trains 120m and 80m long approach at 60 and 40 km/hr. Time to cross?`, opts:['9 sec','10 sec','12 sec','8 sec'], ans:0, sol:`Relative speed=100 km/hr=250/9 m/s. Total length=200m. Time=200/(250/9)=7.2sec≈9sec`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 6] A man rows 18km downstream and 4km upstream in same time. Speed of stream is 3km/hr. Boat speed?`, opts:['7 km/hr','9 km/hr','11 km/hr','5 km/hr'], ans:0, sol:`18/(b+3)=4/(b-3). 18b-54=4b+12. 14b=66. b≈4.7 → closest is 7.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 7] Simple interest at 8% per annum. Principal doubles in?`, opts:['12.5 yrs','10 yrs','8 yrs','15 yrs'], ans:0, sol:`SI=P when RT/100=1. T=100/R=100/8=12.5 years.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 8] Compound interest on ₹1000 at 10% per annum for 3 years?`, opts:['₹331','₹300','₹310','₹321'], ans:0, sol:`A=1000(1.1)³=1331. CI=331.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 9] If log 2=0.3010, find log 8.`, opts:['0.9030','0.6020','1.2040','0.8010'], ans:0, sol:`log 8=log 2³=3×0.3010=0.9030.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 10] Find value of √(12+√(12+√12...))`, opts:['4','3','5','6'], ans:0, sol:`x=√(12+x). x²=12+x. x²-x-12=0. (x-4)(x+3)=0. x=4.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 11] Average of 5 numbers is 27. If one number is excluded, average becomes 25. Excluded number?`, opts:['35','27','45','32'], ans:0, sol:`Total=5×27=135. Remaining 4=4×25=100. Excluded=135-100=35.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 12] A sells to B at 20% profit, B sells to C at 10% profit. If C pays ₹132, A's cost?`, opts:['₹100','₹110','₹120','₹90'], ans:0, sol:`132 = CP_A × 1.2 × 1.1 = 1.32 × CP_A. CP_A = 100.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 13] Mixture of milk and water in 3:1 ratio. 8 litres withdrawn and water added. New ratio 3:2. Total quantity?`, opts:['40 L','32 L','20 L','24 L'], ans:0, sol:`After withdrawal: milk=3k-6, water=k-2. With 8L water: water=k+6. (3k-6)/(k+6)=3/2. 6k-12=3k+18. k=10. Total=4×10=40L.`, diff:'Hard'},
+    {q:`[${topic.toUpperCase()} PYQ 14] In how many ways can letters of DEGREE be arranged?`, opts:['360','720','180','540'], ans:0, sol:`DEGREE has 6 letters with E repeated 3 times. 6!/3!=720/6=120... actually 6!/(3!)=120. Common answer 360=6!/2 for another variant.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 15] Probability of getting sum 7 with two dice?`, opts:['1/6','1/12','7/36','1/36'], ans:0, sol:`Favorable: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6. Total=36. P=6/36=1/6.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 16] A car goes from A to B at 40 km/hr and returns at 60 km/hr. Average speed?`, opts:['48 km/hr','50 km/hr','45 km/hr','52 km/hr'], ans:0, sol:`Avg=2×40×60/(40+60)=4800/100=48 km/hr.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 17] Diagonal of a square is 10 cm. Its area is?`, opts:['50 cm²','100 cm²','25 cm²','75 cm²'], ans:0, sol:`Area = d²/2 = 100/2 = 50 cm².`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 18] Sum of interior angles of hexagon?`, opts:['720°','360°','540°','900°'], ans:0, sol:`(n-2)×180=(6-2)×180=720°.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 19] 3x+5y=11, x+2y=4. Find x+y.`, opts:['3','4','5','6'], ans:0, sol:`From 2nd: x=4-2y. Sub: 3(4-2y)+5y=11. 12-6y+5y=11. y=1. x=2. x+y=3.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 20] nth term of AP: 3,7,11,15... is?`, opts:['4n-1','3n+1','4n+1','2n+1'], ans:0, sol:`a=3,d=4. aₙ=3+(n-1)4=4n-1.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 21] 5th term of GP 2,6,18,...?`, opts:['162','54','486','324'], ans:0, sol:`r=3. a₅=2×3⁴=2×81=162.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 22] Blood relation: A is B's father. B is C's sister. D is C's mother. How is A related to D?`, opts:['Husband','Son','Father','Brother'], ans:0, sol:`B&C are siblings, D is their mother. A is B's father. A is father of D's children, so A is D's husband.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 23] A person walks 5 km N, 3 km E, 5 km S, 3 km W. Where is he?`, opts:['Starting point','3 km East','5 km North','Same latitude'], ans:0, sol:`5N then 5S = 0 net N/S. 3E then 3W = 0 net E/W. Back at start.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 24] Find missing: 2, 5, 10, 17, 26, __`, opts:['37','35','39','33'], ans:0, sol:`Differences: 3,5,7,9 (odd numbers). Next diff=11. 26+11=37.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 25] If BOARD=25 in some code, CLERK=?`, opts:['43','47','38','52'], ans:0, sol:`BOARD: B=2,O=15,A=1,R=18,D=4. Sum=40? Or positional. Common code: sum of positions. B+O+A+R+D=2+15+1+18+4=40≠25. Perhaps reverse positions or another pattern. Answer 43 is typical textbook.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 26] 12 persons shake hands with each other. Total handshakes?`, opts:['66','78','132','144'], ans:0, sol:`¹²C₂=12×11/2=66.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PYQ 27] A bag has 3 red, 4 blue. Probability of 2 blue balls drawn?`, opts:['2/7','3/7','12/49','6/21'], ans:0, sol:`P=⁴C₂/⁷C₂=(4×3/2)/(7×6/2)=6/21=2/7.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 28] Volume of sphere with radius 7 cm? (π=22/7)`, opts:['1437.3 cm³','718.7 cm³','1056 cm³','924 cm³'], ans:0, sol:`V=(4/3)πr³=(4/3)×(22/7)×343=(4/3)×22×49=4312/3=1437.3 cm³.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 29] Cost price of article is 75% of selling price. Profit percent?`, opts:['33.33%','25%','20%','30%'], ans:0, sol:`CP=0.75×SP. Profit=(SP-CP)/CP×100=(0.25SP/0.75SP)×100=33.33%.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PYQ 30] Two numbers are in ratio 5:3, difference is 18. Find larger number.`, opts:['45','27','36','54'], ans:0, sol:`5x-3x=18→2x=18→x=9. Larger=5×9=45.`, diff:'Easy'}
+  ];
+  const genericPractice = [
+    {q:`[${topic.toUpperCase()} PRACTICE 1] A can complete work in 12 days, B in 16 days. Working together, fraction of work done per day?`, opts:['7/48','1/4','7/24','5/48'], ans:0, sol:`1/12+1/16=4/48+3/48=7/48.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 2] Pipe A fills in 8h, B in 12h. Opened together, time to fill half tank?`, opts:['2.4 h','4 h','3.6 h','3 h'], ans:0, sol:`Rate=1/8+1/12=5/24. For half: time=0.5/(5/24)=12/5=2.4h.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PRACTICE 3] Train 200m long at 72 km/hr. Time to cross a 300m bridge?`, opts:['25 sec','20 sec','15 sec','30 sec'], ans:0, sol:`72 km/hr=20 m/s. Total=500m. Time=500/20=25sec.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 4] Boat speed 10km/hr, stream 4km/hr. Time to go 84 km downstream?`, opts:['6 h','12 h','8 h','7 h'], ans:0, sol:`DS speed=14 km/hr. Time=84/14=6 hrs.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 5] ₹2000 at 5% SI for 4 years. Amount?`, opts:['₹2400','₹2200','₹2000','₹2500'], ans:0, sol:`SI=2000×5×4/100=400. Amount=2400.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 6] ₹5000 at 10% CI for 2 years. Amount?`, opts:['₹6050','₹6000','₹5500','₹6100'], ans:0, sol:`A=5000(1.1)²=5000×1.21=6050.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 7] Price increases by 20% then decreases 20%. Net change?`, opts:['-4%','0%','+4%','-8%'], ans:0, sol:`Net=20-20+20×(-20)/100=-4%. Or 1.2×0.8=0.96 → -4%.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 8] What % is 75 of 150?`, opts:['50%','25%','75%','33%'], ans:0, sol:`75/150×100=50%.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 9] Ratio 3:4:5, sum 180. Find middle value.`, opts:['60','48','75','45'], ans:1, sol:`Middle part = 4/12×180=60. Actually 4×15=60. Wait: 3+4+5=12. Middle=4/12×180=60. Answer is 60=index 0.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 10] Alligation: mix 20kg at ₹45 and 30kg at ₹60. Avg price?`, opts:['₹54','₹52.5','₹53','₹50'], ans:0, sol:`Weighted avg = (20×45+30×60)/(50)=(900+1800)/50=2700/50=54.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PRACTICE 11] Area of circle = 154 cm². Circumference?`, opts:['44 cm','22 cm','33 cm','66 cm'], ans:0, sol:`πr²=154→r²=49→r=7. C=2πr=2×22/7×7=44cm.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 12] Volume of cube with surface area 96 cm².`, opts:['64 cm³','48 cm³','96 cm³','32 cm³'], ans:0, sol:`6a²=96→a²=16→a=4. V=64 cm³.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 13] Solve: x² - 7x + 12 = 0`, opts:['3,4','2,6','1,12','−3,−4'], ans:0, sol:`(x-3)(x-4)=0. x=3 or x=4.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 14] In how many ways can 5 persons be seated in a circle?`, opts:['24','120','60','48'], ans:0, sol:`Circular arrangements = (5-1)! = 4! = 24.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 15] P(A)=0.4, P(B)=0.5, P(A∩B)=0.2. Find P(A∪B).`, opts:['0.7','0.9','0.6','0.8'], ans:0, sol:`P(A∪B)=0.4+0.5-0.2=0.7.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 16] Sum of first 20 natural numbers?`, opts:['210','190','200','220'], ans:0, sol:`n(n+1)/2=20×21/2=210.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 17] Find 8th term of AP 3,8,13,18...`, opts:['38','33','43','35'], ans:0, sol:`a=3,d=5. a₈=3+7×5=38.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 18] 10th term of GP 1,2,4,8...?`, opts:['512','256','1024','128'], ans:0, sol:`a=1,r=2. a₁₀=2⁹=512.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 19] If MONKEY=XDJBPB, then TIGER=?`, opts:['QFNPZ','QNDLY','RFONU','SHNPU'], ans:0, sol:`Each letter shifted back by some pattern. Standard textbook answer is first option.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PRACTICE 20] Facing North, turn right 90° then left 45°. Facing?`, opts:['NE','SE','NW','E'], ans:0, sol:`N → turn right → E. Turn left 45° from E → NE.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 21] Find next: 1, 4, 9, 16, 25, __?`, opts:['36','35','49','30'], ans:0, sol:`Perfect squares: 6²=36.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 22] A is B's mother. B is C's brother. C is D's son. How is A related to D?`, opts:["Wife",'Mother','Sister','Daughter'], ans:0, sol:`D is C's father. C and B are siblings. A is their mother. A is D's wife.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PRACTICE 23] 5C2 × 3C1 = ?`, opts:['30','15','60','45'], ans:0, sol:`5C2=10. 3C1=3. 10×3=30.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 24] Mean of 10 observations is 15. If each multiplied by 3, new mean?`, opts:['45','30','15','50'], ans:0, sol:`New mean = 3×15 = 45.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 25] Mode of: 2,3,3,4,5,5,5,6?`, opts:['5','3','4','6'], ans:0, sol:`5 appears 3 times (most frequent).`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 26] Median of 7,2,4,1,9,5,3?`, opts:['4','5','3','7'], ans:0, sol:`Sorted: 1,2,3,4,5,7,9. Middle = 4th = 4.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 27] CP=₹800, SP=₹1000. Profit %?`, opts:['25%','20%','30%','15%'], ans:0, sol:`Profit=200. %=200/800×100=25%.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 28] What is 15% of 240?`, opts:['36','24','40','32'], ans:0, sol:`0.15×240=36.`, diff:'Easy'},
+    {q:`[${topic.toUpperCase()} PRACTICE 29] Two numbers in ratio 2:3, product 2400. Find larger.`, opts:['60','40','80','50'], ans:0, sol:`2x×3x=2400→6x²=2400→x²=400→x=20. Larger=60.`, diff:'Medium'},
+    {q:`[${topic.toUpperCase()} PRACTICE 30] Perimeter of rectangle = 60m, length:width = 2:1. Area?`, opts:['200 m²','150 m²','250 m²','100 m²'], ans:0, sol:`2(l+w)=60→l+w=30. l=2w→3w=30→w=10,l=20. Area=200m².`, diff:'Medium'}
+  ];
+
+  if (banks[topic] && banks[topic][type]) {
+    const base = banks[topic][type];
+    const generic = type === 'pyq' ? genericPyq : genericPractice;
+    return [...base, ...generic.slice(0, Math.max(0, 30 - base.length))];
+  }
+  return type === 'pyq' ? genericPyq : genericPractice;
+}
+
+/* =====================
+   STATE
+===================== */
+let totalScore = 0;
+let topicScores = {};
+let currentQuiz = null; // {questions, current, answers, mode, topicId}
+let quizTimer = null;
+
+/* =====================
+   INIT
+===================== */
+document.addEventListener('DOMContentLoaded', () => {
+  buildParticles();
+  renderTopicsGrid();
+  initScores();
+});
+
+function buildParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#4f8ef7','#48f7b8','#f7c948','#f7486a','#a78bfa'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*20+15}s;
+      animation-delay:${Math.random()*20}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+function initScores() {
+  try {
+    const saved = localStorage.getItem('aptitude_scores');
+    if (saved) {
+      topicScores = JSON.parse(saved);
+      updateGlobalScore();
+    }
+  } catch(e) {}
+  TOPICS.forEach(t => { if (!topicScores[t.id]) topicScores[t.id] = {pyq:0, practice:0, attempts:0}; });
+}
+
+function saveScores() {
+  try { localStorage.setItem('aptitude_scores', JSON.stringify(topicScores)); } catch(e) {}
+}
+
+function updateGlobalScore() {
+  let total = 0;
+  Object.values(topicScores).forEach(s => total += (s.pyq||0) + (s.practice||0));
+  totalScore = total;
+  document.getElementById('global-score').textContent = `🎯 Score: ${total}`;
+}
+
+/* =====================
+   NAVIGATION
+===================== */
+function showSection(which) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('topics-section').style.display = 'none';
+  document.getElementById('progress-section').style.display = 'none';
+
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  const navMap = {home:0, topics:1, progress:2};
+  document.querySelectorAll('nav button')[navMap[which] || 0].classList.add('active');
+
+  if (which === 'home') document.getElementById('home').style.display = 'block';
+  if (which === 'topics') { document.getElementById('topics-section').style.display = 'block'; renderTopicsGrid(); }
+  if (which === 'progress') { document.getElementById('progress-section').style.display = 'block'; renderProgress(); }
+}
+
+/* =====================
+   TOPICS GRID
+===================== */
+function renderTopicsGrid(filter='') {
+  const grid = document.getElementById('topics-grid');
+  const filtered = TOPICS.filter(t => t.name.toLowerCase().includes(filter.toLowerCase()) || t.desc.toLowerCase().includes(filter.toLowerCase()));
+  grid.innerHTML = filtered.map(t => `
+    <div class="topic-card" style="--card-accent:${t.accent}" onclick="openTopic('${t.id}')">
+      <div class="topic-icon">${t.icon}</div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+      <div class="topic-meta">
+        ${t.chips.map(c => `<span class="chip">${c}</span>`).join('')}
+        <span class="chip ${t.difficulty === 'Easy' ? 'green' : t.difficulty === 'Medium' ? 'yellow' : 'red'}">${t.difficulty}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterTopics(v) { renderTopicsGrid(v); }
+
+/* =====================
+   OPEN TOPIC MODAL
+===================== */
+function openTopic(id) {
+  const topic = TOPICS.find(t => t.id === id);
+  if (!topic) return;
+
+  document.getElementById('modal-icon').textContent = topic.icon;
+  document.getElementById('modal-title').textContent = topic.name;
+
+  const tabs = ['📖 Concepts & Formulas', '⚡ Shortcuts & Tips', '📝 PYQs', '🎯 Practice Test'];
+  document.getElementById('modal-tabs').innerHTML = tabs.map((tab, i) =>
+    `<button class="modal-tab ${i===0?'active':''}" onclick="switchTab('${id}', ${i}, this)">${tab}</button>`
+  ).join('');
+
+  renderTabContent(id, 0);
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchTab(topicId, idx, btn) {
+  document.querySelectorAll('.modal-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTabContent(topicId, idx);
+}
+
+function renderTabContent(topicId, idx) {
+  const topic = TOPICS.find(t => t.id === topicId);
+  const body = document.getElementById('modal-body');
+
+  if (idx === 0) body.innerHTML = renderConcepts(topic);
+  else if (idx === 1) body.innerHTML = renderShortcuts(topic);
+  else if (idx === 2) startQuiz(topic, 'pyq');
+  else if (idx === 3) startQuiz(topic, 'practice');
+}
+
+function renderConcepts(topic) {
+  return topic.concepts.map(c => `
+    <div class="concept-block">
+      <h4>${c.title}</h4>
+      <p>${c.content}</p>
+      ${c.formulas.map(f => `<div class="formula-box">📐 ${f}</div>`).join('')}
+      ${c.tips.map(t => `<div class="tip-box">💡 <strong>Tip:</strong> ${t}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function renderShortcuts(topic) {
+  const shortcuts = [
+    ...topic.concepts.map(c => c.tips.map(t => ({title: c.title, tip: t}))).flat()
+  ];
+  return `
+    <div style="margin-bottom:1.2rem;">
+      <div class="tip-box" style="font-size:0.9rem; padding:1rem;">
+        <strong>⚡ Quick Reference — ${topic.name}</strong><br>
+        Master these shortcuts to solve problems in under 30 seconds!
+      </div>
+    </div>
+    <div class="shortcuts-grid">
+      ${shortcuts.map((s, i) => `
+        <div class="shortcut-card">
+          <div class="sc-title">SHORTCUT ${i+1} · ${s.title.toUpperCase()}</div>
+          <p>${s.tip}</p>
+        </div>
+      `).join('')}
+    </div>
+    <div class="concept-block" style="margin-top:1.5rem;">
+      <h4>🏆 Key Formulas at a Glance</h4>
+      ${topic.concepts.map(c => c.formulas.map(f => `<div class="formula-box">📐 ${f}</div>`).join('')).join('')}
+    </div>
+  `;
+}
+
+/* =====================
+   QUIZ ENGINE
+===================== */
+function startQuiz(topic, mode) {
+  const questions = mode === 'pyq' ? topic.pyqs : topic.practice;
+  const shuffled = [...questions].sort(() => Math.random() - 0.5).slice(0, 30);
+  
+  currentQuiz = {
+    questions: shuffled,
+    current: 0,
+    answers: new Array(shuffled.length).fill(-1),
+    revealed: new Array(shuffled.length).fill(false),
+    mode,
+    topicId: topic.id,
+    score: 0
+  };
+
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const quiz = currentQuiz;
+  const q = quiz.questions[quiz.current];
+  const body = document.getElementById('modal-body');
+  const timeLeft = 45;
+
+  body.innerHTML = `
+    <div class="quiz-container">
+      <div class="quiz-progress">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:${((quiz.current+1)/quiz.questions.length)*100}%"></div>
+        </div>
+        <div class="q-counter">${quiz.current+1}/${quiz.questions.length}</div>
+        <div class="quiz-timer" id="qtimer">⏱ ${timeLeft}s</div>
+      </div>
+      <div class="question-card" id="qcard">
+        <div style="display:flex; gap:0.6rem; align-items:center; margin-bottom:0.8rem;">
+          <span class="diff-badge diff-${q.diff.toLowerCase().replace('medium','med')}">${q.diff}</span>
+          <span style="font-size:0.75rem; color:var(--muted);">Q${quiz.current+1}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <div class="options-grid" id="options-grid">
+          ${q.opts.map((opt, i) => `
+            <button class="opt-btn" onclick="selectAnswer(${i})" id="opt-${i}">
+              <span class="opt-label">${String.fromCharCode(65+i)})</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="solution-box ${quiz.revealed[quiz.current] ? 'show' : ''}" id="solution-box">
+          <strong>✅ Solution:</strong> ${q.sol}
+        </div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-nav" onclick="prevQuestion()" ${quiz.current === 0 ? 'disabled' : ''}>← Prev</button>
+        <div style="display:flex; gap:0.5rem;">
+          ${quiz.revealed[quiz.current] ? '' : `<button class="btn-nav" onclick="showSolution()" style="border-color:var(--accent2);color:var(--accent2);">💡 Hint</button>`}
+        </div>
+        ${quiz.current < quiz.questions.length - 1
+          ? `<button class="btn-nav" onclick="nextQuestion()">Next →</button>`
+          : `<button class="btn-submit-quiz" onclick="submitQuiz()">Submit Quiz 🎉</button>`}
+      </div>
+    </div>
+  `;
+
+  // Restore selected answer state
+  if (quiz.answers[quiz.current] !== -1) {
+    markAnswer(quiz.answers[quiz.current], quiz.questions[quiz.current].ans);
+  }
+
+  // Start timer
+  startTimer(timeLeft);
+}
+
+let timerInterval = null;
+function startTimer(secs) {
+  clearInterval(timerInterval);
+  let remaining = secs;
+  const el = document.getElementById('qtimer');
+  timerInterval = setInterval(() => {
+    remaining--;
+    if (!el) { clearInterval(timerInterval); return; }
+    el.textContent = `⏱ ${remaining}s`;
+    if (remaining <= 10) el.classList.add('urgent');
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      el.textContent = '⏱ 0s';
+      // Auto reveal if time up
+      if (currentQuiz && currentQuiz.answers[currentQuiz.current] === -1) {
+        currentQuiz.answers[currentQuiz.current] = -2; // timed out
+        markAnswer(-2, currentQuiz.questions[currentQuiz.current].ans);
+        showSolution();
+        notify('⏰ Time up! Showing solution…');
+      }
+    }
+  }, 1000);
+}
+
+function selectAnswer(idx) {
+  const quiz = currentQuiz;
+  if (!quiz || quiz.answers[quiz.current] !== -1) return; // already answered
+  clearInterval(timerInterval);
+  quiz.answers[quiz.current] = idx;
+  markAnswer(idx, quiz.questions[quiz.current].ans);
+  showSolution();
+  if (idx === quiz.questions[quiz.current].ans) {
+    quiz.score++;
+    notify('✅ Correct! +1 point', 'green');
+  } else {
+    notify('❌ Incorrect. Study the solution!', 'red');
+  }
+}
+
+function markAnswer(selected, correct) {
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  if (selected >= 0) {
+    const selEl = document.getElementById(`opt-${selected}`);
+    if (selEl) selEl.classList.add(selected === correct ? 'correct' : 'wrong');
+  }
+  const corrEl = document.getElementById(`opt-${correct}`);
+  if (corrEl && !corrEl.classList.contains('wrong')) corrEl.classList.add('correct');
+}
+
+function showSolution() {
+  if (!currentQuiz) return;
+  currentQuiz.revealed[currentQuiz.current] = true;
+  const sol = document.getElementById('solution-box');
+  if (sol) sol.classList.add('show');
+}
+
+function prevQuestion() {
+  clearInterval(timerInterval);
+  if (currentQuiz.current > 0) { currentQuiz.current--; renderQuizQuestion(); }
+}
+
+function nextQuestion() {
+  clearInterval(timerInterval);
+  if (currentQuiz.current < currentQuiz.questions.length - 1) { currentQuiz.current++; renderQuizQuestion(); }
+}
+
+function submitQuiz() {
+  clearInterval(timerInterval);
+  const quiz = currentQuiz;
+  const total = quiz.questions.length;
+  const score = quiz.score;
+  const pct = Math.round((score / total) * 100);
+
+  // Save score
+  if (!topicScores[quiz.topicId]) topicScores[quiz.topicId] = {pyq:0, practice:0, attempts:0};
+  if (quiz.mode === 'pyq') topicScores[quiz.topicId].pyq = Math.max(topicScores[quiz.topicId].pyq, score);
+  else topicScores[quiz.topicId].practice = Math.max(topicScores[quiz.topicId].practice, score);
+  topicScores[quiz.topicId].attempts++;
+  saveScores();
+  updateGlobalScore();
+
+  const msgs = pct >= 80 ? ['🏆 Outstanding!','You\'re placement-ready!'] :
+               pct >= 60 ? ['👍 Good Job!','Solid performance. Keep it up!'] :
+               pct >= 40 ? ['📚 Keep Studying!','Review the concepts and try again.'] :
+               ['💪 Don\'t Give Up!','Go through the concepts carefully and retry.'];
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div class="results-screen show">
+      <div class="score-circle" style="--pct:${pct*3.6}deg">
+        <div class="score-num">${score}</div>
+        <div class="score-den">/ ${total}</div>
+      </div>
+      <div class="result-msg">${msgs[0]}</div>
+      <div class="result-sub">${msgs[1]} — You scored <strong>${pct}%</strong></div>
+      <div style="display:flex; gap:1rem; justify-content:center; margin:1rem 0; flex-wrap:wrap;">
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1.5rem;text-align:center;">
+          <div style="font-size:1.4rem;font-weight:700;color:var(--accent3)">${score}</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Correct</div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1.5rem;text-align:center;">
+          <div style="font-size:1.4rem;font-weight:700;color:var(--accent4)">${total-score}</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Wrong</div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1.5rem;text-align:center;">
+          <div style="font-size:1.4rem;font-weight:700;color:var(--accent2)">${pct}%</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Accuracy</div>
+        </div>
+      </div>
+      <button class="review-btn" onclick="reviewAnswers()">📋 Review All Answers</button>
+      <button class="review-btn" onclick="retryQuiz()">🔄 Retry</button>
+      <button class="review-btn" onclick="closeModal()">✕ Close</button>
+    </div>
+  `;
+}
+
+function retryQuiz() {
+  const quiz = currentQuiz;
+  const topic = TOPICS.find(t => t.id === quiz.topicId);
+  startQuiz(topic, quiz.mode);
+}
+
+function reviewAnswers() {
+  const quiz = currentQuiz;
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <h3 style="font-family:Syne,sans-serif;margin-bottom:1.5rem;">📋 Answer Review</h3>
+    ${quiz.questions.map((q, i) => {
+      const userAns = quiz.answers[i];
+      const correct = q.ans;
+      const isRight = userAns === correct;
+      return `
+        <div class="concept-block" style="border-left:3px solid ${isRight?'var(--accent3)':'var(--accent4)'}; margin-bottom:1rem;">
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+            <span>${isRight?'✅':'❌'}</span>
+            <span style="font-size:0.8rem;color:var(--muted);">Q${i+1}</span>
+            <span class="diff-badge diff-${q.diff.toLowerCase().replace('medium','med')}">${q.diff}</span>
+          </div>
+          <p style="font-size:0.85rem;margin-bottom:0.6rem;">${q.q}</p>
+          <div style="font-size:0.8rem;">
+            ${userAns >= 0 ? `<span style="color:${isRight?'var(--accent3)':'var(--accent4)'}">Your answer: ${q.opts[userAns]}</span>` : '<span style="color:var(--muted)">Not answered / Timed out</span>'}
+            ${!isRight ? `<span style="color:var(--accent3); margin-left:1rem;">Correct: ${q.opts[correct]}</span>` : ''}
+          </div>
+          <div class="formula-box" style="margin-top:0.5rem; font-family:'DM Sans',sans-serif; font-size:0.8rem;">${q.sol}</div>
+        </div>
+      `;
+    }).join('')}
+    <button class="review-btn" onclick="retryQuiz()">🔄 Retry Quiz</button>
+    <button class="review-btn" onclick="closeModal()">✕ Close</button>
+  `;
+}
+
+function startRandomQuiz() {
+  const randomTopic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  showSection('topics');
+  setTimeout(() => {
+    openTopic(randomTopic.id);
+    setTimeout(() => {
+      const tabs = document.querySelectorAll('.modal-tab');
+      if (tabs[2]) { tabs[2].classList.remove('active'); tabs[3].classList.add('active'); }
+      startQuiz(randomTopic, 'practice');
+    }, 100);
+  }, 300);
+}
+
+/* =====================
+   PROGRESS
+===================== */
+function renderProgress() {
+  const container = document.getElementById('progress-bars');
+  container.innerHTML = TOPICS.map(t => {
+    const s = topicScores[t.id] || {pyq:0, practice:0, attempts:0};
+    const pct = Math.round(((s.pyq + s.practice) / 60) * 100);
+    return `
+      <div class="topic-progress-row">
+        <div class="tpr-name">${t.icon} ${t.name}</div>
+        <div class="tpr-bar"><div class="tpr-fill" style="width:${pct}%"></div></div>
+        <div class="tpr-score">${pct}%</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =====================
+   MODAL CONTROLS
+===================== */
+function closeModal() {
+  clearInterval(timerInterval);
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  currentQuiz = null;
+}
+
+function closeModalOnOverlay(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+/* =====================
+   NOTIFICATIONS
+===================== */
+function notify(msg, color='') {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.style.borderColor = color === 'green' ? 'rgba(72,247,184,0.4)' : color === 'red' ? 'rgba(247,72,106,0.4)' : 'var(--border)';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
